@@ -20,7 +20,7 @@ public class RoyalMatchSortGame extends ApplicationAdapter {
     private static final Color[] COLORS={new Color(.95f,.38f,.42f,1),new Color(.25f,.68f,.91f,1),new Color(.35f,.78f,.52f,1),new Color(.68f,.48f,.88f,1),new Color(1f,.61f,.25f,1),new Color(.91f,.72f,.28f,1)};
     private enum Screen{HOME,MODES,LEVELS,PLAY,RESULT,SHOP}
     private Screen screen=Screen.HOME;
-    private ShapeRenderer shapes;
+    private ShapeRenderer shapes;\n    private boolean shapeActive=false;
     private SpriteBatch batch;
     private BitmapFont font;
     private GlyphLayout layout;
@@ -54,10 +54,10 @@ public class RoyalMatchSortGame extends ApplicationAdapter {
         switch(screen){case HOME:home();break;case MODES:modes();break;case LEVELS:levels();break;case PLAY:game();break;case RESULT:result();break;case SHOP:shop();}
     }
 
-    private void rect(float x,float y,float w,float h,Color c){shapes.setColor(c);shapes.rect(x,y,w,h);}
+    private void beginShapes(){ if(!shapeActive){shapes.begin(ShapeRenderer.ShapeType.Filled);shapeActive=true;} }\n    private void endShapes(){ if(shapeActive){shapes.end();shapeActive=false;} }\n    private void rect(float x,float y,float w,float h,Color c){shapes.setColor(c);shapes.rect(x,y,w,h);}
     private void circle(float x,float y,float r,Color c){shapes.setColor(c);shapes.circle(x,y,r,24);}
     private void text(String s,float x,float y,float scale,Color c){
-        font.getData().setScale(scale); font.setColor(c); batch.begin(); font.draw(batch,s,x,y); batch.end();
+        boolean resume=shapeActive; if(resume)endShapes(); font.getData().setScale(scale); font.setColor(c); batch.begin(); font.draw(batch,s,x,y); batch.end(); if(resume)beginShapes();
     }
     private void center(String s,float cx,float y,float scale,Color c){
         font.getData().setScale(scale); layout.setText(font,s); text(s,cx-layout.width/2,y,scale,c);
@@ -170,7 +170,7 @@ public class RoyalMatchSortGame extends ApplicationAdapter {
                 if(y>330&&y<440){if(victory)screen=Screen.LEVELS;else startLevel(level);}else if(y>220&&y<310)screen=Screen.LEVELS;
                 break;
             case SHOP:
-                if(y>570&&y<675){if(save.spendCoins(150))save.addLife();}
+                if(y>570&&y<675){if(save.lives<5&&save.spendCoins(150))save.addLife();}
                 else if(y>420&&y<535){if(save.spendCoins(100)){save.shuffleCount++;save.save();}}
                 else if(y>270&&y<385){if(save.spendCoins(80)){save.undoCount++;save.save();}}
                 else if(y<165)screen=Screen.HOME;
