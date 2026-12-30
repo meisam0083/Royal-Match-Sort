@@ -11,7 +11,7 @@ public final class TileBoard {
     public static final int TRAY_CAPACITY = 7;
 
     public static final class Tile {
-        public final int kind;
+        public int kind;
         public boolean present = true;
         public int iceHits;
 
@@ -89,7 +89,7 @@ public final class TileBoard {
         for (Tile tile : tiles) if (tile.present) values.add(tile.kind);
         Collections.shuffle(values, new Random(seed));
         int cursor = 0;
-        for (Tile tile : tiles) if (tile.present) tile.kindValueHack(values.get(cursor++));
+        for (Tile tile : tiles) if (tile.present) tile.kind = values.get(cursor++);
     }
 
     public boolean undoLast() {
