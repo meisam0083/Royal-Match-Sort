@@ -73,6 +73,7 @@ public final class TileBoard {
                 for (int i = tray.size() - 1; i >= 0 && removed < 3; i--) {
                     if (tray.get(i) == kind) {
                         tray.remove(i);
+                        trayIndices.remove(i);
                         removed++;
                     }
                 }
