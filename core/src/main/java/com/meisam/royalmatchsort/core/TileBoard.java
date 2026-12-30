@@ -23,6 +23,7 @@ public final class TileBoard {
 
     public final Tile[] tiles = new Tile[COLUMNS * ROWS];
     public final List<Integer> tray = new ArrayList<>();
+    private final List<Integer> trayIndices = new ArrayList<>();
     public boolean won;
     public boolean lost;
 
@@ -56,6 +57,7 @@ public final class TileBoard {
 
         tile.present = false;
         tray.add(tile.kind);
+        trayIndices.add(index);
         resolveMatches();
         if (remainingTiles() == 0) won = true;
         if (!won && tray.size() >= TRAY_CAPACITY) lost = true;
@@ -94,13 +96,9 @@ public final class TileBoard {
 
     public boolean undoLast() {
         if (tray.isEmpty() || won || lost) return false;
-        int kind = tray.remove(tray.size() - 1);
-        for (int i = tiles.length - 1; i >= 0; i--) {
-            if (!tiles[i].present && tiles[i].kind == kind) {
-                tiles[i].present = true;
-                return true;
-            }
-        }
-        return false;
+        tray.remove(tray.size() - 1);
+        int originalIndex = trayIndices.remove(trayIndices.size() - 1);
+        tiles[originalIndex].present = true;
+        return true;
     }
 }
