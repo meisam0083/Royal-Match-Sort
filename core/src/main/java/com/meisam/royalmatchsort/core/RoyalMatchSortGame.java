@@ -20,7 +20,8 @@ public class RoyalMatchSortGame extends ApplicationAdapter {
     private static final Color[] COLORS={new Color(.95f,.38f,.42f,1),new Color(.25f,.68f,.91f,1),new Color(.35f,.78f,.52f,1),new Color(.68f,.48f,.88f,1),new Color(1f,.61f,.25f,1),new Color(.91f,.72f,.28f,1)};
     private enum Screen{HOME,MODES,LEVELS,PLAY,RESULT,SHOP}
     private Screen screen=Screen.HOME;
-    private ShapeRenderer shapes;\n    private boolean shapeActive=false;
+    private ShapeRenderer shapes;
+    private boolean shapeActive=false;
     private SpriteBatch batch;
     private BitmapFont font;
     private GlyphLayout layout;
@@ -54,7 +55,9 @@ public class RoyalMatchSortGame extends ApplicationAdapter {
         switch(screen){case HOME:home();break;case MODES:modes();break;case LEVELS:levels();break;case PLAY:game();break;case RESULT:result();break;case SHOP:shop();}
     }
 
-    private void beginShapes(){ if(!shapeActive){shapes.begin(ShapeRenderer.ShapeType.Filled);shapeActive=true;} }\n    private void endShapes(){ if(shapeActive){shapes.end();shapeActive=false;} }\n    private void rect(float x,float y,float w,float h,Color c){shapes.setColor(c);shapes.rect(x,y,w,h);}
+    private void beginShapes(){ if(!shapeActive){shapes.begin(ShapeRenderer.ShapeType.Filled);shapeActive=true;} }
+    private void endShapes(){ if(shapeActive){shapes.end();shapeActive=false;} }
+    private void rect(float x,float y,float w,float h,Color c){shapes.setColor(c);shapes.rect(x,y,w,h);}
     private void circle(float x,float y,float r,Color c){shapes.setColor(c);shapes.circle(x,y,r,24);}
     private void text(String s,float x,float y,float scale,Color c){
         boolean resume=shapeActive; if(resume)endShapes(); font.getData().setScale(scale); font.setColor(c); batch.begin(); font.draw(batch,s,x,y); batch.end(); if(resume)beginShapes();
@@ -182,6 +185,7 @@ public class RoyalMatchSortGame extends ApplicationAdapter {
         board.shuffleRemaining(++shuffleSeed);save.save();
     }
     private void undo(){
+        if(board.tray.isEmpty())return;
         if(save.undoCount>0)save.undoCount--;else if(!save.spendCoins(80))return;
         board.undoLast();save.save();
     }
