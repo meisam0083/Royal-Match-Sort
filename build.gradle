@@ -1,4 +1,1 @@
-plugins {
-    id 'com.android.application' version '8.9.1' apply false
-    id 'java-library' apply false
-}
+plugins {\n    id 'com.android.application' version '8.9.1' apply false\n}\n
